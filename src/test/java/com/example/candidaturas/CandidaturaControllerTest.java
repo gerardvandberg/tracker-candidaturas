@@ -50,14 +50,15 @@ class CandidaturaControllerTest {
                         .content("""
                                 {"puesto": "Backend", "estado": "ENVIADA"}
                                 """))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errores.empresa").exists());
+
         verify(service, never()).crear(any());
     }
     @Test
     void obtener_siNoExiste_devuelve404() throws Exception {
         when(service.obtener(1L)).thenThrow(new CandidaturaNoEncontradaException(1L));
         mockMvc.perform(get("/api/candidaturas/1"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isNotFound()).andExpect(jsonPath("$.detail").value("Candidatura con ID 1 no encontrada."));
     }
     @Test
     void cambiarEstado_conEstadoInventado_devuelve400() throws Exception {
