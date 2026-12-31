@@ -22,3 +22,11 @@ jobs:
 
       - name: Compilar y ejecutar los tests
         run: ./mvnw -B verify
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Construir la imagen
+        run: docker build -t prueba-candidaturas:latest .
