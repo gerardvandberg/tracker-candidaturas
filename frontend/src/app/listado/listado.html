@@ -72,6 +72,7 @@
             <th scope="col">Empresa y puesto</th>
             <th scope="col">Estado</th>
             <th scope="col">Enviada el</th>
+            <th scope="col"><span class="solo-lector">Acciones</span></th>
           </tr>
         </thead>
         <tbody>
@@ -97,6 +98,13 @@
               </td>
               <td class="fecha">
                 {{ c.fechaEnvio?.split('-')?.reverse()?.join('/') ?? 'Sin fecha' }}
+              </td>
+              <td>
+                <div class="acciones-fila">
+                  <a class="boton boton-fila" [routerLink]="['/', c.id, 'editar']"
+                    >Editar<span class="solo-lector"> {{ c.empresa }}</span></a
+                  >
+                </div>
               </td>
             </tr>
           }

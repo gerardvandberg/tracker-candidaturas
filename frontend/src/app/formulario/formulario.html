@@ -1,5 +1,5 @@
 <form class="panel formulario" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
-  <h2>Nueva candidatura</h2>
+  <h2>{{ id() ? 'Editar candidatura' : 'Nueva candidatura' }}</h2>
 
   @let empresa = form.controls.empresa;
   @let falloEmpresa = empresa.touched && empresa.invalid;
@@ -79,7 +79,7 @@
 
   <div class="acciones">
     <button type="submit" class="boton boton-primario" [disabled]="enviando()">
-      {{ enviando() ? 'Guardando…' : 'Guardar candidatura' }}
+      {{ enviando() ? 'Guardando…' : id() ? 'Guardar cambios' : 'Guardar candidatura' }}
     </button>
     <a class="boton boton-secundario" routerLink="/">Cancelar</a>
   </div>

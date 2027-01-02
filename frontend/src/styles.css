@@ -104,6 +104,16 @@ a {
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
 
+/* Texto solo para lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Cabecera */
 
 .cabecera {
@@ -305,7 +315,7 @@ a.empresa:hover {
 
 @media (hover: hover) {
   .acciones-fila {
-    opacity: 0.55;
+    opacity: 0.75;
     transition: opacity var(--transicion);
   }
 
@@ -393,6 +403,13 @@ a.empresa:hover {
 .boton:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Botón compacto para las acciones de cada fila */
+.boton-fila {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border-color: var(--borde);
 }
 
 /* Formulario: se usa junto a .panel */
