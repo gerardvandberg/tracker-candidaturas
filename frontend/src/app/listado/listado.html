@@ -1,0 +1,56 @@
+@if (candidaturas.hasValue()) {
+  @let pagina = candidaturas.value();
+
+  <section class="panel">
+    <div class="barra">
+      <h2>Candidaturas</h2>
+      <span class="contador">{{ pagina.page.totalElements }} en total</span>
+    </div>
+
+    @if (pagina.content.length > 0) {
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th scope="col">Empresa y puesto</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Enviada el</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of pagina.content; track c.id) {
+            <tr>
+              <td>
+                <div class="candidatura">
+                  <span class="inicial" aria-hidden="true">{{ c.empresa.charAt(0) }}</span>
+                  <div>
+                    @if (c.url) {
+                      <a class="empresa" [href]="c.url" target="_blank" rel="noopener">{{ c.empresa }}</a>
+                    } @else {
+                      <span class="empresa">{{ c.empresa }}</span>
+                    }
+                    <span class="puesto">{{ c.puesto }}</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="insignia" [attr.data-estado]="c.estado">{{ c.estado }}</span></td>
+              <td class="fecha">{{ c.fechaEnvio?.split('-')?.reverse()?.join('/') ?? 'Sin fecha' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="aviso">
+        <h3>Añade tu primera candidatura</h3>
+        <p>Guarda la empresa, el puesto y el estado, y sigue aquí cada proceso.</p>
+      </div>
+    }
+  </section>
+} @else if (candidaturas.error()) {
+  <div class="panel aviso aviso-error" role="alert">
+    <h3>No se han podido cargar las candidaturas</h3>
+    <p>Comprueba que la API está en marcha y vuelve a intentarlo.</p>
+    <button type="button" class="boton boton-secundario" (click)="candidaturas.reload()">Reintentar</button>
+  </div>
+} @else {
+  <p class="panel aviso" role="status">Cargando candidaturas…</p>
+}

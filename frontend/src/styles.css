@@ -1,0 +1,557 @@
+@import '@fontsource-variable/instrument-sans';
+
+/* light-dark(claro, oscuro): el tema sigue la preferencia del sistema */
+:root {
+  color-scheme: light dark;
+
+  --fondo: light-dark(#f4f6f7, #0e1214);
+  --superficie: light-dark(#ffffff, #151a1d);
+  --superficie-suave: light-dark(#f6f8f9, #1b2226);
+  --texto: light-dark(#12181b, #eaeff1);
+  --texto-suave: light-dark(#566268, #9dabb2);
+  --borde: light-dark(#dfe5e8, #283136);
+  --borde-control: light-dark(#7b888f, #6d7b83);
+
+  /* Acento: solo acción principal, foco y selección */
+  --acento: light-dark(#00695c, #5fd6c0);
+  --acento-fuerte: light-dark(#004d43, #8ae6d5);
+  --sobre-acento: light-dark(#ffffff, #04231e);
+
+  --peligro: light-dark(#b3261e, #ffb0a7);
+  --peligro-fuerte: light-dark(#8c1d17, #ffcdc7);
+  --sobre-peligro: light-dark(#ffffff, #470a06);
+
+  --radio: 8px;
+  --radio-panel: 12px;
+  --transicion: 150ms ease-out;
+}
+
+/* Cada estado tiene su color: lo usan la insignia y el embudo */
+[data-estado] {
+  --tono: light-dark(#77858c, #93a1a8);
+}
+
+[data-estado='ENVIADA'] {
+  --tono: light-dark(#2f6fde, #6fa3ff);
+}
+
+[data-estado='ENTREVISTA'] {
+  --tono: light-dark(#d98500, #f5b33d);
+}
+
+[data-estado='OFERTA'] {
+  --tono: light-dark(#2e9e44, #5ccf73);
+}
+
+[data-estado='RECHAZADA'] {
+  --tono: light-dark(#d0443a, #f0776d);
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+/* Cabecera */
+
+.cabecera {
+  padding-block: clamp(2rem, 6vw, 3.5rem) clamp(1.5rem, 4vw, 2rem);
+}
+
+.cabecera h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.cabecera p {
+  margin-top: 0.5rem;
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+}
+
+.principal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-bottom: 4rem;
+}
+
+/* Panel: superficie con borde fino para cada bloque */
+
+.panel {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-panel);
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.contador {
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Tabla */
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.75rem;
+  border-top: 1px solid var(--borde);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.tabla :is(th, td):first-child {
+  padding-left: 1.25rem;
+}
+
+.tabla :is(th, td):last-child {
+  padding-right: 1.25rem;
+}
+
+.tabla th {
+  padding-block: 0.5rem;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tabla td {
+  transition: background-color var(--transicion);
+}
+
+.tabla tbody tr:hover td {
+  background: var(--superficie-suave);
+}
+
+.tabla tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--radio-panel);
+}
+
+.tabla tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--radio-panel);
+}
+
+.candidatura {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.inicial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie-suave);
+  color: var(--texto-suave);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.empresa {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+a.empresa {
+  text-decoration-color: var(--borde-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--transicion);
+}
+
+a.empresa:hover {
+  text-decoration-color: currentcolor;
+}
+
+.puesto {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.fecha {
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Acciones de la fila: discretas hasta pasar el ratón o llegar con el teclado */
+
+.acciones-fila {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+@media (hover: hover) {
+  .acciones-fila {
+    opacity: 0.55;
+    transition: opacity var(--transicion);
+  }
+
+  tr:hover .acciones-fila,
+  .acciones-fila:focus-within {
+    opacity: 1;
+  }
+}
+
+/* Insignia: punto de color y texto. class="insignia" y [attr.data-estado] */
+
+.insignia {
+  display: inline-block;
+  position: relative;
+  padding-left: 1rem;
+  font-weight: 500;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.insignia::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.25rem);
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--tono);
+}
+
+.insignia::first-letter {
+  text-transform: uppercase;
+}
+
+/* Botones */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    border-color var(--transicion);
+}
+
+.boton:hover {
+  background: var(--superficie-suave);
+}
+
+.boton-primario {
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.boton-primario:hover {
+  background: var(--acento-fuerte);
+}
+
+.boton-secundario {
+  background: var(--superficie);
+  border-color: var(--borde-control);
+}
+
+.boton-peligro {
+  background: var(--peligro);
+  color: var(--sobre-peligro);
+}
+
+.boton-peligro:hover {
+  background: var(--peligro-fuerte);
+}
+
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Formulario: se usa junto a .panel */
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+  max-width: 38rem;
+  padding: 1.25rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.control {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde-control);
+  border-radius: var(--radio);
+  color: var(--texto);
+  font: inherit;
+}
+
+textarea.control {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--peligro);
+}
+
+.error-campo {
+  color: var(--peligro);
+  font-size: 0.875rem;
+}
+
+/* Paginación */
+
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Embudo: Pendiente > Enviada > Entrevista > Oferta, con Rechazada (.tramo-aparte) fuera del recorrido */
+
+.embudo {
+  --punta: 1.125rem;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tramo {
+  display: grid;
+  gap: 0.5rem;
+  margin-right: calc(0.375rem - var(--punta));
+  padding: 1.125rem 1rem 1.125rem calc(var(--punta) + 1rem);
+  background: color-mix(in srgb, var(--tono) 15%, var(--superficie));
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--punta)) 0,
+    100% 50%,
+    calc(100% - var(--punta)) 100%,
+    0 100%,
+    var(--punta) 50%
+  );
+}
+
+.tramo:first-child {
+  padding-left: 1.25rem;
+  border-radius: var(--radio-panel) 0 0 var(--radio-panel);
+  clip-path: polygon(0 0, calc(100% - var(--punta)) 0, 100% 50%, calc(100% - var(--punta)) 100%, 0 100%);
+}
+
+.tramo-aparte {
+  margin: 0 0 0 calc(var(--punta) + 1rem);
+  padding-left: 1.25rem;
+  border-radius: var(--radio-panel);
+  clip-path: none;
+}
+
+.tramo-valor {
+  font-size: 2.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* Avisos */
+
+.aviso {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 3.5rem 1.25rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.aviso h3 {
+  color: var(--texto);
+}
+
+.aviso .boton {
+  margin-top: 0.75rem;
+}
+
+.barra + .aviso {
+  border-top: 1px solid var(--borde);
+}
+
+.aviso-error h3 {
+  color: var(--peligro);
+}
+
+/* En móvil cada candidatura es una ficha compacta y el embudo pasa a dos columnas */
+
+@media (max-width: 40rem) {
+  .tabla,
+  .tabla tbody {
+    display: block;
+  }
+
+  .tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .barra {
+    padding: 1rem;
+  }
+
+  .tabla tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem 1rem;
+    padding: 1rem;
+    border-top: 1px solid var(--borde);
+  }
+
+  .tabla tbody td,
+  .tabla tbody td:first-child,
+  .tabla tbody td:last-child {
+    padding: 0;
+    border: 0;
+  }
+
+  .tabla tbody tr:hover td {
+    background: none;
+  }
+
+  .tabla tbody td:first-child {
+    flex-basis: 100%;
+  }
+
+  .embudo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .tramo,
+  .tramo:first-child {
+    margin: 0;
+    padding: 1rem;
+    border-radius: var(--radio);
+    clip-path: none;
+  }
+
+  .tramo-aparte {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
