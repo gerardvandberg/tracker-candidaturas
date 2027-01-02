@@ -1,9 +1,10 @@
 import { httpResource } from '@angular/common/http';
 import { Component, linkedSignal, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Candidatura, Estado, Pagina } from '../candidatura';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-listado',
   styleUrl: './listado.css',
   templateUrl: './listado.html',

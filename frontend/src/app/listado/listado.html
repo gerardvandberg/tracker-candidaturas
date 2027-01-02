@@ -2,19 +2,66 @@
 
 <section class="panel">
   <div class="barra">
-    <h2>Candidaturas</h2>
-    @if (datos) {
-      <span class="contador">{{ datos.page.totalElements }} {{ filtro() ? 'con este filtro' : 'en total' }}</span>
-    }
+    <div class="titulo">
+      <h2>Candidaturas</h2>
+      @if (datos) {
+        <span class="contador"
+          >{{ datos.page.totalElements }} {{ filtro() ? 'con este filtro' : 'en total' }}</span
+        >
+      }
+    </div>
+    <a class="boton boton-primario" routerLink="/nueva">Nueva candidatura</a>
   </div>
 
   <div class="filtros" role="group" aria-label="Filtrar por estado">
-    <button type="button" class="filtro" [attr.aria-pressed]="filtro() === null" (click)="filtro.set(null)">Todas</button>
-    <button type="button" class="filtro" [attr.aria-pressed]="filtro() === 'PENDIENTE'" (click)="filtro.set('PENDIENTE')">Pendiente</button>
-    <button type="button" class="filtro" [attr.aria-pressed]="filtro() === 'ENVIADA'" (click)="filtro.set('ENVIADA')">Enviada</button>
-    <button type="button" class="filtro" [attr.aria-pressed]="filtro() === 'ENTREVISTA'" (click)="filtro.set('ENTREVISTA')">Entrevista</button>
-    <button type="button" class="filtro" [attr.aria-pressed]="filtro() === 'OFERTA'" (click)="filtro.set('OFERTA')">Oferta</button>
-    <button type="button" class="filtro" [attr.aria-pressed]="filtro() === 'RECHAZADA'" (click)="filtro.set('RECHAZADA')">Rechazada</button>
+    <button
+      type="button"
+      class="filtro"
+      [attr.aria-pressed]="filtro() === null"
+      (click)="filtro.set(null)"
+    >
+      Todas
+    </button>
+    <button
+      type="button"
+      class="filtro"
+      [attr.aria-pressed]="filtro() === 'PENDIENTE'"
+      (click)="filtro.set('PENDIENTE')"
+    >
+      Pendiente
+    </button>
+    <button
+      type="button"
+      class="filtro"
+      [attr.aria-pressed]="filtro() === 'ENVIADA'"
+      (click)="filtro.set('ENVIADA')"
+    >
+      Enviada
+    </button>
+    <button
+      type="button"
+      class="filtro"
+      [attr.aria-pressed]="filtro() === 'ENTREVISTA'"
+      (click)="filtro.set('ENTREVISTA')"
+    >
+      Entrevista
+    </button>
+    <button
+      type="button"
+      class="filtro"
+      [attr.aria-pressed]="filtro() === 'OFERTA'"
+      (click)="filtro.set('OFERTA')"
+    >
+      Oferta
+    </button>
+    <button
+      type="button"
+      class="filtro"
+      [attr.aria-pressed]="filtro() === 'RECHAZADA'"
+      (click)="filtro.set('RECHAZADA')"
+    >
+      Rechazada
+    </button>
   </div>
 
   @if (datos) {
@@ -35,7 +82,9 @@
                   <span class="inicial" aria-hidden="true">{{ c.empresa.charAt(0) }}</span>
                   <div>
                     @if (c.url) {
-                      <a class="empresa" [href]="c.url" target="_blank" rel="noopener">{{ c.empresa }}</a>
+                      <a class="empresa" [href]="c.url" target="_blank" rel="noopener">{{
+                        c.empresa
+                      }}</a>
                     } @else {
                       <span class="empresa">{{ c.empresa }}</span>
                     }
@@ -43,8 +92,12 @@
                   </div>
                 </div>
               </td>
-              <td><span class="insignia" [attr.data-estado]="c.estado">{{ c.estado }}</span></td>
-              <td class="fecha">{{ c.fechaEnvio?.split('-')?.reverse()?.join('/') ?? 'Sin fecha' }}</td>
+              <td>
+                <span class="insignia" [attr.data-estado]="c.estado">{{ c.estado }}</span>
+              </td>
+              <td class="fecha">
+                {{ c.fechaEnvio?.split('-')?.reverse()?.join('/') ?? 'Sin fecha' }}
+              </td>
             </tr>
           }
         </tbody>
@@ -52,19 +105,24 @@
     } @else if (filtro()) {
       <div class="aviso">
         <h3>No hay candidaturas en este estado</h3>
-        <button type="button" class="boton boton-secundario" (click)="filtro.set(null)">Ver todas</button>
+        <button type="button" class="boton boton-secundario" (click)="filtro.set(null)">
+          Ver todas
+        </button>
       </div>
     } @else {
       <div class="aviso">
         <h3>Añade tu primera candidatura</h3>
         <p>Guarda la empresa, el puesto y el estado, y sigue aquí cada proceso.</p>
+        <a class="boton boton-secundario" routerLink="/nueva">Nueva candidatura</a>
       </div>
     }
   } @else if (candidaturas.error()) {
     <div class="aviso aviso-error" role="alert">
       <h3>No se han podido cargar las candidaturas</h3>
       <p>Comprueba que la API está en marcha y vuelve a intentarlo.</p>
-      <button type="button" class="boton boton-secundario" (click)="candidaturas.reload()">Reintentar</button>
+      <button type="button" class="boton boton-secundario" (click)="candidaturas.reload()">
+        Reintentar
+      </button>
     </div>
   } @else {
     <p class="aviso" role="status">Cargando candidaturas…</p>
@@ -72,14 +130,28 @@
 
   @if (pagina() > 0 || (datos && datos.page.totalPages > 1)) {
     <nav class="paginacion" aria-label="Páginas">
-      <button type="button" class="boton boton-secundario" [disabled]="pagina() === 0" (click)="anterior()">Anterior</button>
+      <button
+        type="button"
+        class="boton boton-secundario"
+        [disabled]="pagina() === 0"
+        (click)="anterior()"
+      >
+        Anterior
+      </button>
       <span>
         Página {{ pagina() + 1 }}
         @if (datos) {
           de {{ datos.page.totalPages }}
         }
       </span>
-      <button type="button" class="boton boton-secundario" [disabled]="!datos || pagina() + 1 >= datos.page.totalPages" (click)="siguiente()">Siguiente</button>
+      <button
+        type="button"
+        class="boton boton-secundario"
+        [disabled]="!datos || pagina() + 1 >= datos.page.totalPages"
+        (click)="siguiente()"
+      >
+        Siguiente
+      </button>
     </nav>
   }
 </section>

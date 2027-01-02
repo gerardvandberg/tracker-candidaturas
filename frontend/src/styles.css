@@ -192,6 +192,14 @@ a {
   color: var(--acento);
 }
 
+/* Título con su contador al lado */
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
 /* Tabla */
 
 .tabla {
@@ -430,6 +438,24 @@ textarea.control {
   font-size: 0.875rem;
 }
 
+.error-formulario {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--peligro);
+  border-radius: var(--radio);
+  color: var(--peligro);
+}
+
+.opcional {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.campos-dobles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+
 /* Paginación */
 
 .paginacion {
@@ -475,7 +501,13 @@ textarea.control {
 .tramo:first-child {
   padding-left: 1.25rem;
   border-radius: var(--radio-panel) 0 0 var(--radio-panel);
-  clip-path: polygon(0 0, calc(100% - var(--punta)) 0, 100% 50%, calc(100% - var(--punta)) 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--punta)) 0,
+    100% 50%,
+    calc(100% - var(--punta)) 100%,
+    0 100%
+  );
 }
 
 .tramo-aparte {

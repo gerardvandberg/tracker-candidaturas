@@ -1,0 +1,86 @@
+<form class="panel formulario" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <h2>Nueva candidatura</h2>
+
+  @let empresa = form.controls.empresa;
+  @let falloEmpresa = empresa.touched && empresa.invalid;
+  <div class="campo">
+    <label for="empresa">Empresa</label>
+    <input
+      id="empresa"
+      class="control"
+      formControlName="empresa"
+      aria-required="true"
+      autocomplete="off"
+      [attr.aria-invalid]="falloEmpresa"
+      [attr.aria-describedby]="falloEmpresa ? 'error-empresa' : null"
+    />
+    @if (falloEmpresa) {
+      <p class="error-campo" id="error-empresa">
+        {{
+          empresa.hasError('maxlength')
+            ? 'Usa 255 caracteres como máximo.'
+            : 'Escribe el nombre de la empresa.'
+        }}
+      </p>
+    }
+  </div>
+
+  @let puesto = form.controls.puesto;
+  @let falloPuesto = puesto.touched && puesto.invalid;
+  <div class="campo">
+    <label for="puesto">Puesto</label>
+    <input
+      id="puesto"
+      class="control"
+      formControlName="puesto"
+      aria-required="true"
+      autocomplete="off"
+      [attr.aria-invalid]="falloPuesto"
+      [attr.aria-describedby]="falloPuesto ? 'error-puesto' : null"
+    />
+    @if (falloPuesto) {
+      <p class="error-campo" id="error-puesto">
+        {{
+          puesto.hasError('maxlength') ? 'Usa 255 caracteres como máximo.' : 'Escribe el puesto.'
+        }}
+      </p>
+    }
+  </div>
+
+  <div class="campos-dobles">
+    <div class="campo">
+      <label for="estado">Estado</label>
+      <select id="estado" class="control" formControlName="estado">
+        @for (e of estados; track e) {
+          <option [value]="e">{{ e.charAt(0) + e.slice(1).toLowerCase() }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="fechaEnvio">Fecha de envío <span class="opcional">(opcional)</span></label>
+      <input id="fechaEnvio" type="date" class="control" formControlName="fechaEnvio" />
+    </div>
+  </div>
+
+  <div class="campo">
+    <label for="url">Enlace a la oferta <span class="opcional">(opcional)</span></label>
+    <input id="url" type="url" class="control" formControlName="url" placeholder="https://" />
+  </div>
+
+  <div class="campo">
+    <label for="notas">Notas <span class="opcional">(opcional)</span></label>
+    <textarea id="notas" class="control" formControlName="notas"></textarea>
+  </div>
+
+  @if (error()) {
+    <p class="error-formulario" role="alert">{{ error() }}</p>
+  }
+
+  <div class="acciones">
+    <button type="submit" class="boton boton-primario" [disabled]="enviando()">
+      {{ enviando() ? 'Guardando…' : 'Guardar candidatura' }}
+    </button>
+    <a class="boton boton-secundario" routerLink="/">Cancelar</a>
+  </div>
+</form>
