@@ -30,7 +30,6 @@ export interface Pagina<T> {
   content: T[];
   page: {
     size: number;
-    /** Empieza en 0 */
     number: number;
     totalElements: number;
     totalPages: number;
